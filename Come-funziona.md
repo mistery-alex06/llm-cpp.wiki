@@ -1,3 +1,44 @@
+## Mappa di Altea
+
+```mermaid
+flowchart TB
+  U([Tu]) --> UI
+  DC([Discord]) --> BOT[Bot Discord]
+  subgraph PC[Il tuo computer - tutto in locale]
+    UI[Interfaccia web SvelteKit<br/>chat, temi, comandi /, memoria, progetti]
+    BOT
+    SRV[llama-server<br/>router, porta 8080]
+    subgraph AUX[Servizi ausiliari]
+      SEARCH[search_server 8091<br/>ricerca web]
+      STORE[store_server 8092<br/>documenti e RAG]
+      ACT[actions_server 8093<br/>azioni con conferma]
+    end
+    subgraph MOD[Modelli GGUF su CPU]
+      M1[Qwen3-1.7B default]
+      M2[Qwen3-4B]
+      M3[Qwen2.5-Omni-3B]
+    end
+    WS[(Workspace ~/Altea/workspace)]
+  end
+  UI -->|API OpenAI| SRV
+  BOT -->|API OpenAI| SRV
+  UI --> SEARCH
+  UI --> STORE
+  UI -->|dopo il tuo Consenti| ACT
+  SRV --> M1
+  SRV --> M2
+  SRV --> M3
+  ACT --> WS
+```
+
+| Componente | Pagina |
+|---|---|
+| Interfaccia web | [Interfaccia](Interfaccia) |
+| Ricerca, documenti, memoria | [Uso di Altea](Uso-di-Altea) |
+| Azioni sul computer | [Azioni sul computer](Azioni-sul-computer) |
+| Bot Discord | [Discord](Discord) |
+| Modelli e parametri del server | [Modelli e prestazioni](Modelli-e-prestazioni) |
+
 ## Cosa fa
 
 - Risponde alle domande in locale: nessun dato lascia il computer e non serve internet (dopo il download dei modelli). Solo se attivi il pulsante *Web*, la tua domanda viene inviata a DuckDuckGo per la ricerca.
