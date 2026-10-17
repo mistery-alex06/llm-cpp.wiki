@@ -2,6 +2,9 @@
 
 Altea è un'IA locale in C++ che gira interamente sul tuo computer, basata su [llama.cpp](https://github.com/ggml-org/llama.cpp) e modelli Qwen in formato GGUF, con interfaccia web in italiano. Sviluppata e testata su Mac Intel, 8 GB di RAM, solo CPU.
 
+
+**Per iniziare:** [Installazione](Installazione) → [Avvio](Avvio) → scrivi `/help` nella chat.
+
 ## Pagine
 
 | Pagina | Contenuto |

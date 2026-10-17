@@ -68,3 +68,13 @@ Font: interfaccia in **Plus Jakarta Sans**, risposte di Altea in **Lora** (serif
 ## Aggiornamento automatico della UI
 
 Dopo una modifica alla UI (ricompilata e riavviato il server), la pagina aperta rileva la nuova versione (subito all'apertura, al ritorno sulla finestra e ogni minuto), la applica e si ricarica da sola, aspettando che non ci sia una risposta in corso. Non serve più svuotare la cache né fare "Unregister" del service worker; chat, memoria e impostazioni non vengono toccate. Solo la prima volta dopo questo aggiornamento può servire un ricaricamento manuale (Cmd+Shift+R, oppure il pulsante "Reload" dell'avviso "Aggiornamento disponibile").
+
+## Galleria
+
+| Comandi `/` | Lavanda | Seppia |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/mistery-alex06/llm-cpp/main/docs/img/comandi.png" width="300"> | <img src="https://raw.githubusercontent.com/mistery-alex06/llm-cpp/main/docs/img/tema-lavanda.png" width="300"> | <img src="https://raw.githubusercontent.com/mistery-alex06/llm-cpp/main/docs/img/tema-seppia.png" width="300"> |
+
+| Oceano | Foresta |
+|---|---|
+| <img src="https://raw.githubusercontent.com/mistery-alex06/llm-cpp/main/docs/img/tema-oceano.png" width="300"> | <img src="https://raw.githubusercontent.com/mistery-alex06/llm-cpp/main/docs/img/tema-foresta.png" width="300"> |
