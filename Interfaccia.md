@@ -69,6 +69,22 @@ Font: interfaccia in **Plus Jakarta Sans**, risposte di Banana in **Lora** (seri
 
 Dopo una modifica alla UI (ricompilata e riavviato il server), la pagina aperta rileva la nuova versione (subito all'apertura, al ritorno sulla finestra e ogni minuto), la applica e si ricarica da sola, aspettando che non ci sia una risposta in corso. Non serve più svuotare la cache né fare "Unregister" del service worker; chat, memoria e impostazioni non vengono toccate. Solo la prima volta dopo questo aggiornamento può servire un ricaricamento manuale (Cmd+Shift+R, oppure il pulsante "Reload" dell'avviso "Aggiornamento disponibile").
 
+## Scorciatoie da tastiera
+
+Tutte con il tasto **Alt** (Opzione su Mac), valgono anche con la tastiera in italiano.
+
+| Scorciatoia | Azione |
+|---|---|
+| `Alt + N` | nuova chat |
+| `Alt + L` | cursore nella casella di testo |
+| `Alt + M` | apre/chiude la Memoria |
+| `Alt + E` | esporta la chat in Markdown |
+| `Alt + H` | apre/chiude la guida |
+| `Alt + R` | ruolo successivo (compare un avviso con il nome) |
+| `Alt + T` | tema successivo (compare un avviso con il nome) |
+
+L'elenco è anche in `/help`.
+
 ## Galleria
 
 | Comandi `/` | Lavanda | Seppia |
