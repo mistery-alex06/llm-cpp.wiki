@@ -52,19 +52,19 @@ flowchart TB
 - **Avvio con un clic** su macOS: `Banana.app`.
 - Due modi d'uso:
   - **Interfaccia web** su `http://127.0.0.1:8080`, con cronologia delle conversazioni, impostazioni, selettore modello e tema personalizzato blu-oro.
-  - **Chat da terminale**, con il programma `./llm` oppure con `run_qwen.sh`.
+  - **Chat da terminale**, con il programma `./llm` oppure con `scripts/run_qwen.sh`.
 
 ## Come funziona
 
 ```
-main.cpp  ──────────────►  libllama / libggml  ◄──── llama-server ◄──── browser / Banana.app
+engine/main.cpp  ──────────────►  libllama / libggml  ◄──── llama-server ◄──── browser / Banana.app
 (chat da terminale)         (motore llama.cpp)       (API + Web UI)      127.0.0.1:8080
                                    │
                                    ▼
                     modelli .gguf (Qwen3, Qwen2.5-Omni)
 ```
 
-- **`main.cpp`**: programma C++ che si collega direttamente alle librerie `libllama` e `libggml`. Carica il modello, applica il chat template, genera le risposte token per token e le mostra in streaming.
+- **`engine/main.cpp`**: programma C++ che si collega direttamente alle librerie `libllama` e `libggml`. Carica il modello, applica il chat template, genera le risposte token per token e le mostra in streaming.
 - **`llama.cpp/`**: copia completa del progetto llama.cpp inclusa nella repo. Fornisce il motore di inferenza e `llama-server`.
 - **`llama-server`**: server locale con API compatibile OpenAI (`/v1/chat/completions`) e interfaccia web incorporata. Parte in *router mode*: legge tutti i `.gguf` presenti nella cartella (e nelle sottocartelle con modello + `mmproj`) e carica il modello scelto quando serve. Ne tiene in memoria uno alla volta.
 - **Interfaccia web**: la UI di llama.cpp (SvelteKit, in `llama.cpp/tools/ui/`), personalizzata: tema in `src/app.css`, sfondo `static/bg-ship.jpg`, testi in italiano, nome Banana. I file della UI vengono incorporati nel binario `llama-server` in fase di compilazione.
@@ -72,6 +72,6 @@ main.cpp  ──────────────►  libllama / libggml  ◄
 - **`search_server.py`**: servizio locale (`127.0.0.1:8091`) che interroga DuckDuckGo (HTML, via `curl`) e restituisce i primi risultati; avviato e fermato insieme al server.
 - **`store_server.py`**: servizio locale (`127.0.0.1:8092`) che salva memoria, progetti e documenti anche in `~/Banana/data/` (`memory.json`, `projects.json`, `docs.json`); avviato e fermato insieme al server, accetta solo richieste dalla UI locale.
 - **Documenti (RAG)** (`llama.cpp/tools/ui/src/lib/utils/banana-docs.svelte.ts`): i file caricati vengono spezzati in estratti da ~700 caratteri e salvati nel browser (IndexedDB). A ogni domanda una ricerca BM25 per parole chiave, senza modelli di embedding, sceglie gli estratti più pertinenti, che vengono aggiunti al prompt.
-- **`Banana.app`**: generata da `make_app.sh`. Avvia il server, apre una finestra Chrome dedicata e spegne il server quando la finestra viene chiusa.
-- **`src/` e `include/`**: tokenizer, matrici e transformer scritti da zero (progetto iniziale). Non vengono più usati per l'inferenza.
+- **`Banana.app`**: generata da `scripts/make_app.sh`. Avvia il server, apre una finestra Chrome dedicata e spegne il server quando la finestra viene chiusa.
+- **`engine/src/` e `engine/include/`**: tokenizer, matrici e transformer scritti da zero (progetto iniziale). Non vengono più usati per l'inferenza.
 - **`web/index.html`**: prima pagina web sperimentale, non usata dal server attuale.

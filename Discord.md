@@ -6,7 +6,7 @@ Un bot ufficiale di Discord che inoltra i messaggi al server locale di Banana: r
 1. Su <https://discord.com/developers/applications> → *New Application* → scheda **Bot** → *Reset Token* e copia il token. Attiva **Message Content Intent**.
 2. *OAuth2 → URL Generator*: scope `bot`, permessi *Send Messages* e *Read Message History*; apri l'URL generato per invitare il bot in un tuo server (serve per poterti scrivere in privato).
 3. In Discord: Impostazioni → Avanzate → Modalità sviluppatore; clic destro sul tuo nome → *Copia ID utente*.
-4. Crea `~/Banana/discord.json` (fuori dalla repo, **mai versionarlo**; metti i permessi `chmod 600`) partendo da `discord.example.json`: token, `allowed_user_ids` (il tuo ID), modello facoltativo.
+4. Crea `~/Banana/discord.json` (fuori dalla repo, **mai versionarlo**; metti i permessi `chmod 600`) partendo da `servers/discord.example.json`: token, `allowed_user_ids` (il tuo ID), modello facoltativo.
 5. `pip3 install discord.py`.
 
-**Avvio:** `./run_qwen_server.sh` (o Banana.app), poi in un altro terminale `bash run_discord_bot.sh`. Prova del solo collegamento col modello: `python3 discord_bot.py --test "ciao"`. Se il token viene esposto, rigeneralo dal Developer Portal.
+**Avvio:** `./run_qwen_server.sh` (o Banana.app), poi in un altro terminale `bash scripts/run_discord_bot.sh`. Prova del solo collegamento col modello: `python3 discord_bot.py --test "ciao"`. Se il token viene esposto, rigeneralo dal Developer Portal.

@@ -3,7 +3,7 @@
 | Cosa vuoi fare | Comando |
 |---|---|
 | **Avvio con un clic (Windows)** | doppio clic su `Banana.bat` (serve llama.cpp compilato, vedi sotto) |
-| **Avvio con un clic (macOS)** | doppio clic su `Banana.app` (sul Desktop, creata da `make_app.sh`) |
+| **Avvio con un clic (macOS)** | doppio clic su `Banana.app` (sul Desktop, creata da `scripts/make_app.sh`) |
 | Avviare l'interfaccia web | `./run_qwen_server.sh` poi apri `http://127.0.0.1:8080` |
 | Avviare con il ragionamento sempre attivo | `./run_qwen_server.sh --reasoning on` |
 | Usare un'altra porta | `./run_qwen_server.sh --port 9090` |
@@ -13,7 +13,7 @@
 | Singola risposta e uscita | `./run_qwen.sh -p "Ciao, chi sei?" -n 60 -st` |
 | Fermare il server | `Ctrl+C` nel terminale, oppure `pkill -x llama-server` |
 
-`./llm` cerca `Qwen3-4B-Q4_K_M.gguf` nella cartella corrente e in quelle superiori. `run_qwen.sh` usa sempre il 4B.
+`./llm` cerca `Qwen3-4B-Q4_K_M.gguf` nella cartella corrente e in quelle superiori. `scripts/run_qwen.sh` usa sempre il 4B.
 
 ## Banana.app
 
@@ -21,7 +21,7 @@
 - Chiudendo la finestra il server si spegne dopo pochi secondi e libera la RAM. Se il server era già stato avviato a mano, non viene spento.
 - Usa il tuo profilo Chrome, quindi chat e memoria sono le stesse del browser.
 - **Prima apertura:** macOS chiede il permesso per la cartella Desktop e per controllare Google Chrome. Vanno accettati; se neghi il secondo, il server non si spegne più da solo.
-- Se sposti la cartella `llm/`, rigenera l'app con `bash make_app.sh`.
+- Se sposti la cartella `llm/`, rigenera l'app con `bash scripts/make_app.sh`.
 
 ## Banana su Windows
 

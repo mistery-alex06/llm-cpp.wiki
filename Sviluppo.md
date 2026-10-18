@@ -15,18 +15,17 @@ Dopo ogni modifica alla UI serve [ricompilare](Avvio#ricompilare-la-ui-dopo-aver
 
 ```
 llm/
-├── main.cpp                chat da terminale collegata a libllama
-├── run_qwen_server.sh      avvia llama-server (UI web, router mode)
-├── run_qwen.sh             avvia llama-cli (chat da terminale)
-├── make_app.sh             genera Banana.app sul Desktop
-├── search_server.py        ricerca web locale (DuckDuckGo) per il pulsante Web
-├── store_server.py         archivio su file (~/Banana/data) per memoria, progetti, documenti
+├── run_qwen_server.sh      avvia server e UI web (macOS/Linux)
+├── run_qwen_server.ps1     idem per Windows
+├── Banana.bat              avvio con un clic su Windows
+├── servers/                servizi Python: ricerca web, archivio, azioni, bot Discord
+├── scripts/                chat da terminale, generatore di Banana.app, launcher, bot
+├── engine/                 chat C++ collegata a libllama (main.cpp) e codice storico (src, include, web)
+├── assets/                 immagine originale dello sfondo e dell'icona
+├── docs/img/               screenshot per README e wiki
 ├── llama.cpp/              llama.cpp completo (motore, server, UI web)
-├── src/, include/          tokenizer, matrici, transformer custom (storico)
-├── web/index.html          prima pagina web sperimentale (non usata)
 ├── Qwen3-*.gguf            modelli Qwen3 (non tracciati da git)
-├── Qwen2.5-Omni-3B/        modello multimodale + mmproj (non tracciato da git)
-└── sfondo_AI.jpg           immagine originale dello sfondo e dell'icona
+└── Qwen2.5-Omni-3B/        modello multimodale + mmproj (non tracciato da git)
 ```
 
 ## Roadmap
@@ -34,7 +33,7 @@ llm/
 ### Completato
 
 - Tokenizer, matrici, forward pass e Softmax custom; CLI interattiva
-- Integrazione con llama.cpp (`run_qwen.sh`, `main.cpp`), interfaccia web in router mode
+- Integrazione con llama.cpp (`scripts/run_qwen.sh`, `engine/main.cpp`), interfaccia web in router mode
 - Tre modelli selezionabili (Qwen3-1.7B, Qwen3-4B, Qwen2.5-Omni-3B), scelta automatica (*Auto*)
 - Memoria persistente (manuale, automatica, su file) e pannello Memoria
 - Identità di Banana (italiano, femminile), UI tradotta in italiano

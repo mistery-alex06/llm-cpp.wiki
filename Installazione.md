@@ -3,7 +3,7 @@
 | Strumento | Uso |
 |---|---|
 | macOS (testato su Intel) | piattaforma di sviluppo |
-| Compilatore C++17 (`g++`/`clang++`) | compilare `main.cpp` |
+| Compilatore C++17 (`g++`/`clang++`) | compilare `engine/main.cpp` |
 | CMake | compilare llama.cpp |
 | Node.js e npm | compilare la UI web |
 | Google Chrome | finestra di `Banana.app` (il resto funziona con qualsiasi browser) |
@@ -35,7 +35,7 @@ Il file `mmproj` è la parte che interpreta immagini e audio: senza di esso Omni
 **3. (Facoltativo) Compila la chat da terminale `./llm`:**
 
 ```bash
-g++ -std=c++17 -O2 main.cpp -I llama.cpp/include -I llama.cpp/ggml/include \
+g++ -std=c++17 -O2 engine/main.cpp -I llama.cpp/include -I llama.cpp/ggml/include \
     -L llama.cpp/build/bin -lllama -lggml \
     -Wl,-rpath,@executable_path/llama.cpp/build/bin -o llm
 ```
@@ -43,5 +43,5 @@ g++ -std=c++17 -O2 main.cpp -I llama.cpp/include -I llama.cpp/ggml/include \
 **4. (Facoltativo, macOS) Crea l'app con un clic:**
 
 ```bash
-bash make_app.sh
+bash scripts/make_app.sh
 ```
