@@ -92,7 +92,7 @@ Cambiare modello richiede qualche secondo di caricamento (ne resta uno solo in R
 
 ## Memoria su file
 
-Memoria, progetti e documenti vengono copiati automaticamente in `~/Altea/data/` (cambiabile con la variabile `ALTEA_DATA`). All'apertura, se il browser è vuoto (dati cancellati, altro browser) o il file è più recente, Banana li ricarica dal file; altrimenti aggiorna il file. Se il servizio non è attivo, tutto funziona come prima solo nel browser. Le conversazioni restano nel browser: per queste usa l'esportazione ZIP.
+Memoria, progetti e documenti vengono copiati automaticamente in `~/Banana/data/` (cambiabile con la variabile `BANANA_DATA`). All'apertura, se il browser è vuoto (dati cancellati, altro browser) o il file è più recente, Banana li ricarica dal file; altrimenti aggiorna il file. Se il servizio non è attivo, tutto funziona come prima solo nel browser. Le conversazioni restano nel browser: per queste usa l'esportazione ZIP.
 
 ## Backup (esporta/importa)
 
@@ -101,7 +101,7 @@ Memoria, progetti e documenti vengono copiati automaticamente in `~/Altea/data/`
 | Cosa | Formato | Note |
 |---|---|---|
 | Conversazioni | ZIP di JSONL | importazione con unione alle esistenti |
-| Memoria e documenti (Doc) | JSON (`altea_backup_AAAA-MM-GG.json`) | importazione senza duplicati |
+| Memoria e documenti (Doc) | JSON (`banana_backup_AAAA-MM-GG.json`) | importazione senza duplicati |
 | Impostazioni | JSON | chiavi sensibili escluse di default |
 
 Usalo per spostare Banana su un altro browser o prima di cancellare i dati del sito.

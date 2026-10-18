@@ -34,12 +34,12 @@ Scrivendo `/` come primo carattere nella casella di testo si apre una tendina co
 | Comando | Effetto |
 |---|---|
 | `/riassumi` `/traduci` `/spiega` `/correggi` `/quiz` | inserisce il modello di richiesta nella casella |
-| `/help` | guida con tutti i comandi, le azioni e le funzioni (il testo sta in `src/lib/utils/altea-help.ts`) |
+| `/help` | guida con tutti i comandi, le azioni e le funzioni (il testo sta in `src/lib/utils/banana-help.ts`) |
 | `/nuova` | nuova chat |
 | `/memoria` | apre il pannello Memoria |
 | `/esporta` | scarica la chat in Markdown |
 | `/web` `/auto` `/avviso` | attiva/disattiva ricerca web, scelta automatica, avviso a fine risposta |
-| `/ruolo-altea` `/ruolo-tutor` `/ruolo-codice` `/ruolo-traduttore` `/ruolo-sintetico` | cambia ruolo |
+| `/ruolo-banana` `/ruolo-tutor` `/ruolo-codice` `/ruolo-traduttore` `/ruolo-sintetico` | cambia ruolo |
 
 ## Pannello Memoria
 
@@ -59,7 +59,7 @@ Mentre Banana scrive, la barra superiore mostra "~N s rimasti". La stima usa la 
 
 ## Temi e dimensione del testo
 
-Pulsante **Tema** nella barra superiore (in alto a destra, accanto al modello caricato), 9 temi. Chiari: **Chiaro**, **Seppia** (carta color sabbia, con sfondo virato seppia), **Lavanda**, **Menta**. Scuri: **Scuro** (predefinito, blu-oro), **Mezzanotte** (indaco), **Foresta** (verde), **Oceano** (ciano), **Grafite** (grigio caldo con accento arancio). Sotto, la dimensione del testo: Piccolo / Normale / Grande. Le scelte sono salvate nel browser. Per aggiungere un tema: tavolozza `html.palette-<nome>` in `app.css` e voce in `altea-theme.svelte.ts`.
+Pulsante **Tema** nella barra superiore (in alto a destra, accanto al modello caricato), 9 temi. Chiari: **Chiaro**, **Seppia** (carta color sabbia, con sfondo virato seppia), **Lavanda**, **Menta**. Scuri: **Scuro** (predefinito, blu-oro), **Mezzanotte** (indaco), **Foresta** (verde), **Oceano** (ciano), **Grafite** (grigio caldo con accento arancio). Sotto, la dimensione del testo: Piccolo / Normale / Grande. Le scelte sono salvate nel browser. Per aggiungere un tema: tavolozza `html.palette-<nome>` in `app.css` e voce in `banana-theme.svelte.ts`.
 
 ## Aspetto
 

@@ -18,7 +18,7 @@ flowchart TB
       M2[Qwen3-4B]
       M3[Qwen2.5-Omni-3B]
     end
-    WS[(Workspace ~/Altea/workspace)]
+    WS[(Workspace ~/Banana/workspace)]
   end
   UI -->|API OpenAI| SRV
   BOT -->|API OpenAI| SRV
@@ -68,10 +68,10 @@ main.cpp  ──────────────►  libllama / libggml  ◄
 - **`llama.cpp/`**: copia completa del progetto llama.cpp inclusa nella repo. Fornisce il motore di inferenza e `llama-server`.
 - **`llama-server`**: server locale con API compatibile OpenAI (`/v1/chat/completions`) e interfaccia web incorporata. Parte in *router mode*: legge tutti i `.gguf` presenti nella cartella (e nelle sottocartelle con modello + `mmproj`) e carica il modello scelto quando serve. Ne tiene in memoria uno alla volta.
 - **Interfaccia web**: la UI di llama.cpp (SvelteKit, in `llama.cpp/tools/ui/`), personalizzata: tema in `src/app.css`, sfondo `static/bg-ship.jpg`, testi in italiano, nome Banana. I file della UI vengono incorporati nel binario `llama-server` in fase di compilazione.
-- **Memoria** (`llama.cpp/tools/ui/src/lib/utils/altea-memory.ts`): i fatti sono salvati nel `localStorage` del browser e aggiunti al system prompt di ogni richiesta, insieme all'identità di Banana (italiano, femminile). Dopo ogni risposta, se il messaggio sembra contenere informazioni personali, il modello stesso estrae i fatti duraturi da salvare.
+- **Memoria** (`llama.cpp/tools/ui/src/lib/utils/banana-memory.ts`): i fatti sono salvati nel `localStorage` del browser e aggiunti al system prompt di ogni richiesta, insieme all'identità di Banana (italiano, femminile). Dopo ogni risposta, se il messaggio sembra contenere informazioni personali, il modello stesso estrae i fatti duraturi da salvare.
 - **`search_server.py`**: servizio locale (`127.0.0.1:8091`) che interroga DuckDuckGo (HTML, via `curl`) e restituisce i primi risultati; avviato e fermato insieme al server.
-- **`store_server.py`**: servizio locale (`127.0.0.1:8092`) che salva memoria, progetti e documenti anche in `~/Altea/data/` (`memory.json`, `projects.json`, `docs.json`); avviato e fermato insieme al server, accetta solo richieste dalla UI locale.
-- **Documenti (RAG)** (`llama.cpp/tools/ui/src/lib/utils/altea-docs.svelte.ts`): i file caricati vengono spezzati in estratti da ~700 caratteri e salvati nel browser (IndexedDB). A ogni domanda una ricerca BM25 per parole chiave, senza modelli di embedding, sceglie gli estratti più pertinenti, che vengono aggiunti al prompt.
+- **`store_server.py`**: servizio locale (`127.0.0.1:8092`) che salva memoria, progetti e documenti anche in `~/Banana/data/` (`memory.json`, `projects.json`, `docs.json`); avviato e fermato insieme al server, accetta solo richieste dalla UI locale.
+- **Documenti (RAG)** (`llama.cpp/tools/ui/src/lib/utils/banana-docs.svelte.ts`): i file caricati vengono spezzati in estratti da ~700 caratteri e salvati nel browser (IndexedDB). A ogni domanda una ricerca BM25 per parole chiave, senza modelli di embedding, sceglie gli estratti più pertinenti, che vengono aggiunti al prompt.
 - **`Banana.app`**: generata da `make_app.sh`. Avvia il server, apre una finestra Chrome dedicata e spegne il server quando la finestra viene chiusa.
 - **`src/` e `include/`**: tokenizer, matrici e transformer scritti da zero (progetto iniziale). Non vengono più usati per l'inferenza.
 - **`web/index.html`**: prima pagina web sperimentale, non usata dal server attuale.

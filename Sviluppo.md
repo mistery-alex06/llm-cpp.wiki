@@ -2,7 +2,7 @@
 
 | Cosa | Dove |
 |---|---|
-| Identità, lingua e genere di Banana | costante `PERSONA` in `llama.cpp/tools/ui/src/lib/utils/altea-memory.ts` |
+| Identità, lingua e genere di Banana | costante `PERSONA` in `llama.cpp/tools/ui/src/lib/utils/banana-memory.ts` |
 | Logica della memoria | stesso file e `llama.cpp/tools/ui/src/lib/stores/chat.svelte.ts` |
 | Saluto iniziale | `llama.cpp/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte` |
 | Nome dell'app | `llama.cpp/tools/ui/src/lib/constants/app.ts` |
@@ -20,7 +20,7 @@ llm/
 ├── run_qwen.sh             avvia llama-cli (chat da terminale)
 ├── make_app.sh             genera Banana.app sul Desktop
 ├── search_server.py        ricerca web locale (DuckDuckGo) per il pulsante Web
-├── store_server.py         archivio su file (~/Altea/data) per memoria, progetti, documenti
+├── store_server.py         archivio su file (~/Banana/data) per memoria, progetti, documenti
 ├── llama.cpp/              llama.cpp completo (motore, server, UI web)
 ├── src/, include/          tokenizer, matrici, transformer custom (storico)
 ├── web/index.html          prima pagina web sperimentale (non usata)
@@ -56,6 +56,3 @@ llm/
 | Bassa | Launcher per Linux | equivalente di `Banana.app` |
 | Bassa | Ruoli personalizzati, scorciatoie da tastiera, messaggi fissati | miglioramenti della UI |
 
-## Nome
-
-L'IA si chiamava Altea e oggi si chiama **Banana**. Per non perdere dati, alcuni nomi interni sono rimasti quelli originali: la cartella dei dati `~/Altea/` (memoria, workspace, `discord.json`), le variabili `ALTEA_*` e le chiavi `Altea.*` del `localStorage`. Il nome mostrato (interfaccia, prompt, notifiche, bot Discord) è Banana; per cambiarlo ancora basta `APP_NAME` in `llama.cpp/tools/ui/src/lib/constants/app.ts` e la costante `PERSONA` in `altea-memory.ts`.
