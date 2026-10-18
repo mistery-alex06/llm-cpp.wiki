@@ -6,7 +6,7 @@ Sopra la chat, tra le due barre laterali (solo su schermo largo):
 
 | Elemento | Cosa fa |
 |---|---|
-| **Ruolo** | Altea, Tutor Polimi, Revisore di codice, Traduttore, Ultra-sintetico: aggiunge un'istruzione al prompt di sistema, vale per tutte le chat |
+| **Ruolo** | Banana, Tutor Polimi, Revisore di codice, Traduttore, Ultra-sintetico: aggiunge un'istruzione al prompt di sistema, vale per tutte le chat |
 | **Comandi rapidi** | *Riassumi, Traduci, Spiega, Correggi, Quiz*: inseriscono un modello di richiesta nel messaggio |
 | **Stato** | modello caricato, velocità dell'ultima risposta (token/s), RAM del modello, swap e memoria libera, indicatori di Web e Archivio |
 
@@ -21,9 +21,9 @@ Barra laterale **destra** (icona cartella), speculare a quella delle chat: raggr
 | Creare un progetto | *Nuovo progetto* |
 | Chat nuova nel progetto | **+** accanto al progetto |
 | Aggiungere una chat esistente | aprila, poi *Aggiungi/Sposta la chat corrente* dentro il progetto |
-| Istruzioni e memoria | matita: istruzioni del progetto e fatti da ricordare; Altea aggiunge da sola i fatti emersi dalle chat (obiettivi, decisioni, scadenze), modificabili a mano |
+| Istruzioni e memoria | matita: istruzioni del progetto e fatti da ricordare; Banana aggiunge da sola i fatti emersi dalle chat (obiettivi, decisioni, scadenze), modificabili a mano |
 | Documenti del progetto | nella matita: *Aggiungi documento* (PDF o testo); li usano solo le chat del progetto, mentre quelli del pulsante *Doc* restano globali |
-| Collegamento tra chat | istruzioni, memoria e titoli delle altre chat del progetto sono passati ad Altea in ogni chat del progetto |
+| Collegamento tra chat | istruzioni, memoria e titoli delle altre chat del progetto sono passati ad Banana in ogni chat del progetto |
 
 I progetti sono salvati nel browser (`localStorage`) e inclusi nel backup *Importa/Esporta*. Eliminare un progetto non elimina le chat.
 
@@ -43,7 +43,7 @@ Scrivendo `/` come primo carattere nella casella di testo si apre una tendina co
 
 ## Pannello Memoria
 
-Pulsante **Memoria** nella barra superiore: elenca i fatti che Altea ricorda in tutte le chat (max 50). Puoi aggiungerne, modificarli, eliminarli o cancellare tutto; le modifiche valgono dal messaggio successivo e vengono salvate anche su file. La memoria dei singoli progetti si gestisce dalla barra dei progetti.
+Pulsante **Memoria** nella barra superiore: elenca i fatti che Banana ricorda in tutte le chat (max 50). Puoi aggiungerne, modificarli, eliminarli o cancellare tutto; le modifiche valgono dal messaggio successivo e vengono salvate anche su file. La memoria dei singoli progetti si gestisce dalla barra dei progetti.
 
 ## Esporta chat in Markdown
 
@@ -51,11 +51,11 @@ Pulsante **Esporta .md** nella barra superiore (attivo con una chat aperta). Sca
 
 ## Avviso a fine risposta
 
-Pulsante **Avviso: on/off** nella barra superiore. Quando una risposta finisce e la finestra non è in primo piano, Altea emette un suono breve e una notifica di sistema (il browser chiede il permesso la prima volta). Con la finestra in primo piano non fa nulla.
+Pulsante **Avviso: on/off** nella barra superiore. Quando una risposta finisce e la finestra non è in primo piano, Banana emette un suono breve e una notifica di sistema (il browser chiede il permesso la prima volta). Con la finestra in primo piano non fa nulla.
 
 ## Stima del tempo di risposta
 
-Mentre Altea scrive, la barra superiore mostra "~N s rimasti". La stima usa la lunghezza media e la velocità (tok/s) delle ultime 5 risposte e il testo già generato; compare dopo la prima risposta della sessione. È solo un ordine di grandezza: non include l'elaborazione iniziale del prompt e sbaglia se la risposta è insolitamente breve o lunga.
+Mentre Banana scrive, la barra superiore mostra "~N s rimasti". La stima usa la lunghezza media e la velocità (tok/s) delle ultime 5 risposte e il testo già generato; compare dopo la prima risposta della sessione. È solo un ordine di grandezza: non include l'elaborazione iniziale del prompt e sbaglia se la risposta è insolitamente breve o lunga.
 
 ## Temi e dimensione del testo
 
@@ -63,7 +63,7 @@ Pulsante **Tema** nella barra superiore (in alto a destra, accanto al modello ca
 
 ## Aspetto
 
-Font: interfaccia in **Plus Jakarta Sans**, risposte di Altea in **Lora** (serif dal tratto calligrafico, a metà tra corsivo e sans), codice in monospazio. Entrambi i font sono variabili e inclusi nella build (`@fontsource-variable/...`): funzionano offline. Per cambiarlo, installa un altro pacchetto `@fontsource-variable/...` e aggiorna `@import` e `--font-sans` in `llama.cpp/tools/ui/src/app.css`.
+Font: interfaccia in **Plus Jakarta Sans**, risposte di Banana in **Lora** (serif dal tratto calligrafico, a metà tra corsivo e sans), codice in monospazio. Entrambi i font sono variabili e inclusi nella build (`@fontsource-variable/...`): funzionano offline. Per cambiarlo, installa un altro pacchetto `@fontsource-variable/...` e aggiorna `@import` e `--font-sans` in `llama.cpp/tools/ui/src/app.css`.
 
 ## Aggiornamento automatico della UI
 

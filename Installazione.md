@@ -6,7 +6,7 @@
 | Compilatore C++17 (`g++`/`clang++`) | compilare `main.cpp` |
 | CMake | compilare llama.cpp |
 | Node.js e npm | compilare la UI web |
-| Google Chrome | finestra di `Altea.app` (il resto funziona con qualsiasi browser) |
+| Google Chrome | finestra di `Banana.app` (il resto funziona con qualsiasi browser) |
 | ~2,5 GB per il 4B, ~1,1 GB per l'1.7B, ~3,6 GB per Omni-3B | pesi dei modelli |
 
 ## Installazione
