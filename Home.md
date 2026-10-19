@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/mistery-alex06/llm-cpp/main/assets/logo-512.png" width="120" align="right" alt="Logo di Banana">
+
 # Banana (llm-cpp)
 
 Banana è un'IA locale in C++ che gira interamente sul tuo computer, basata su [llama.cpp](https://github.com/ggml-org/llama.cpp) e modelli Qwen in formato GGUF, con interfaccia web in italiano. Sviluppata e testata su Mac Intel, 8 GB di RAM, solo CPU.

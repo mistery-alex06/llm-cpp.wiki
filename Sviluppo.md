@@ -7,6 +7,7 @@
 | Saluto iniziale | `llama.cpp/tools/ui/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte` |
 | Nome dell'app | `llama.cpp/tools/ui/src/lib/constants/app.ts` |
 | Tema, colori, sfondo | `llama.cpp/tools/ui/src/app.css` e `static/bg-ship.jpg` |
+| Logo e icone (favicon, app installabile) | `llama.cpp/tools/ui/src/lib/assets/logo.svg`: le icone vengono rigenerate a ogni build. Copia in `assets/logo.svg` e `assets/logo-512.png` (usata da `scripts/make_app.sh` per `Banana.app`) |
 | Parametri del server | `run_qwen_server.sh` |
 
 Dopo ogni modifica alla UI serve [ricompilare](Avvio#ricompilare-la-ui-dopo-averla-modificata) e riavviare il server. Nel `app.css`, per lo sfondo: non aggiungere `position: relative` a `aside` e `[data-slot='input-area']`, altrimenti l'immagine finisce sopra i contenuti.
@@ -21,7 +22,7 @@ llm/
 ├── servers/                servizi Python: ricerca web, archivio, azioni, bot Discord
 ├── scripts/                chat da terminale, generatore di Banana.app, launcher, bot
 ├── engine/                 chat C++ collegata a libllama (main.cpp) e codice storico (src, include, web)
-├── assets/                 immagine originale dello sfondo e dell'icona
+├── assets/                 logo (SVG e PNG), anteprima social di GitHub e immagine originale dello sfondo
 ├── docs/img/               screenshot per README e wiki
 ├── llama.cpp/              llama.cpp completo (motore, server, UI web)
 ├── Qwen3-*.gguf            modelli Qwen3 (non tracciati da git)
