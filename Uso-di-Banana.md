@@ -47,6 +47,25 @@ Il contesto è di soli 4096 token, quindi il testo viene diviso in blocchi da ~2
 - I PDF online sono supportati (`search_server.py`, endpoint `/pdf`); le scansioni senza testo no. Pagine che richiedono login o che costruiscono il testo con JavaScript possono risultare vuote.
 - Tempi su CPU: circa 1 minuto per blocco con il 4B (meno con il 1.7B). Il messaggio inviato mostra i riassunti parziali usati.
 
+## Timer e promemoria
+
+I comandi in italiano sono riconosciuti direttamente dall'interfaccia (senza chiedere al modello, che sbaglierebbe orari e calcoli) e non vengono inviati alla chat.
+
+| Scrivi | Effetto |
+|---|---|
+| `timer 10 minuti` · `timer di 1 ora e 30 minuti per la pasta` · `timer di mezz'ora` | timer con eventuale etichetta |
+| `ricordami tra 20 minuti di chiamare Marco` · `tra un'ora e mezza` · `tra tre giorni` | promemoria a distanza |
+| `ricordami alle 18:30 di ...` · `alle 9 e mezza` · `a mezzogiorno` · `stasera alle 9` | orario di oggi (se già passato, domani) |
+| `ricordami domani alle 9 di ...` · `lunedì alle 8` · `dopodomani` | giorno + ora; senza ora: 09:00 (21:00 per "stasera") |
+| `sveglia alle 7:30` · `imposta una sveglia domani alle 6` | promemoria "Sveglia!" |
+| `/promemoria` · `quali promemoria ho?` | elenco di quelli attivi |
+| `annulla tutti i timer` | cancella tutti i promemoria e i timer |
+
+- A scadenza: **notifica di sistema + suono + voce** (su macOS la voce italiana *Alice*, offline). Funziona anche con la scheda del browser chiusa, finché `actions_server.py` è in esecuzione.
+- Sono salvati in `~/Banana/data/reminders.json` e sopravvivono al riavvio; se scadono mentre Banana è spenta, suonano all'avvio con "(in ritardo)".
+- Massimo 50 attivi, fino a un anno nel futuro. Non serve attivare *Azioni*: sono comandi diretti tuoi, non del modello.
+- Se la notifica non compare, abilita le notifiche per *Script Editor* in Impostazioni di Sistema → Notifiche (il suono e la voce funzionano comunque).
+
 ## Documenti locali (RAG)
 
 Il pulsante **Doc**, accanto a **Web**, apre la libreria dei documenti.
