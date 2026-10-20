@@ -32,6 +32,21 @@ Il pulsante **Web**, accanto al **+** nel riquadro dei messaggi, attiva la ricer
 - Banana può sbagliare a interpretare i risultati: controlla le fonti per informazioni importanti.
 - I comandi che iniziano con `/` non attivano la ricerca.
 
+## Riassumi pagine e documenti
+
+| Cosa | Come |
+|---|---|
+| **Pagina web o PDF online** | scrivi `riassumi https://indirizzo` (anche `sintetizza`, `riepiloga`); il messaggio deve essere breve e iniziare con la richiesta. Se l'indirizzo è un PDF, Banana lo scarica (max 15 MB) e ne estrae il testo |
+| **File allegato alla chat** | allega un PDF o un file di testo con la graffetta e scrivi `riassumi`: gli allegati vengono riassunti e non occupano il contesto |
+| **Documento caricato** | *Doc* → cappello accanto al file → **Riassunto completo** |
+
+Il contesto è di soli 4096 token, quindi il testo viene diviso in blocchi da ~2800 caratteri: ogni blocco viene riassunto a parte (3 punti, in background, avanzamento in un avviso in basso) e i riassunti parziali vengono uniti in un riassunto finale, risposto in streaming. Un testo breve viene riassunto in un solo passaggio.
+
+- Limite: i primi 6 blocchi (~17.000 caratteri); se il testo è più lungo, Banana lo dice nella risposta.
+- Per le pagine, `search_server.py` scarica l'indirizzo (`/fetch`) ed estrae il testo leggibile. Solo `http`/`https` verso indirizzi pubblici: rete locale e `localhost` sono bloccati. La pagina viene scaricata solo quando lo chiedi.
+- I PDF online sono supportati (`search_server.py`, endpoint `/pdf`); le scansioni senza testo no. Pagine che richiedono login o che costruiscono il testo con JavaScript possono risultare vuote.
+- Tempi su CPU: circa 1 minuto per blocco con il 4B (meno con il 1.7B). Il messaggio inviato mostra i riassunti parziali usati.
+
 ## Documenti locali (RAG)
 
 Il pulsante **Doc**, accanto a **Web**, apre la libreria dei documenti.
